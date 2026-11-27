@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == 'WoQwAAM1DJbhQWeYOlq5clhBIYs1';
+    }
+
+    match /ds_config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /ds_entries/{entryId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly([
+          'id', 'team', 'captain', 'contact', 'players', 'reserves',
+          'logo', 'logoName', 'slot', 'status', 'points'
+        ])
+        && request.resource.data.id == entryId
+        && request.resource.data.status == 'Pendente'
+        && request.resource.data.points == 0
+        && request.resource.data.team is string
+        && request.resource.data.team.size() > 1
+        && request.resource.data.team.size() <= 60
+        && request.resource.data.captain is string
+        && request.resource.data.captain.size() > 1
+        && request.resource.data.captain.size() <= 60
+        && request.resource.data.contact is string
+        && request.resource.data.players is list
+        && request.resource.data.players.size() == 4
+        && request.resource.data.reserves is list
+        && request.resource.data.reserves.size() <= 2
+        && request.resource.data.logo is string
+        && request.resource.data.logo.size() <= 450000
+        && request.resource.data.slot in [0, 1];
+      allow update, delete: if isAdmin();
+    }
+
+    match /ds_history/{historyId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}

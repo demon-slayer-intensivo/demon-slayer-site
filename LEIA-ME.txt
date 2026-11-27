@@ -1,0 +1,35 @@
+DEMON SLAYER INTENSIVO — PACOTE FIREBASE (PLANO SPARK)
+
+ARQUIVOS
+- index.html: site V32 com Firebase Authentication e Firestore integrados.
+- firestore.rules: regras para colar na aba Firestore > Regras.
+
+IMPORTANTE
+- Este pacote NÃO usa Firebase Storage e NÃO exige upgrade para Blaze.
+- As logos são redimensionadas para até 520 px e convertidas em JPEG/Base64.
+- O Firestore tem limite de 1 MiB por documento. A imagem é limitada no navegador para reduzir risco de exceder esse limite.
+- Comprovantes continuam sendo enviados ao WhatsApp do administrador; esta versão não armazena arquivo de comprovante no Firestore.
+- A configuração Firebase recebida foi inserida no index.html.
+- O UID administrativo foi inserido nas regras e no código. Confira se corresponde exatamente ao UID completo exibido no Firebase Authentication.
+
+CONFIGURAÇÃO
+1. No Firebase Console, confirme Authentication > Método de login > E-mail/senha como ATIVADO.
+2. Em Authentication > Usuários, confirme que existe o usuário thiagovieirasaavedra12@gmail.com e que você sabe a senha cadastrada. Não envie a senha a ninguém.
+3. Em Firestore Database > Regras, substitua o conteúdo pelo arquivo firestore.rules e clique em Publicar.
+4. Substitua o index.html do seu site pelo index.html deste pacote.
+5. Publique no GitHub Pages.
+6. Abra o site, clique em Área ADM e entre com o e-mail e senha do Firebase Authentication.
+7. Teste primeiro uma inscrição de teste. Verifique no Firestore se apareceu a coleção ds_entries.
+
+COLEÇÕES CRIADAS PELO SITE
+- ds_config/main: horários, mapas, preço, chave Pix, recebedor e regras.
+- ds_entries/{id}: inscrições e logos comprimidas.
+- ds_history/{id}: histórico de intensivos finalizados.
+
+SEGURANÇA E LIMITAÇÕES
+- Leitura pública das inscrições e do histórico é usada para exibir equipes, ranking e histórico no site. Os dados de contato também ficam legíveis para visitantes; não inclua informações que não deseja tornar públicas.
+- Visitantes não autenticados só podem criar inscrições pendentes. Apenas o UID administrativo pode alterar/excluir inscrições, configurações e histórico.
+- O UID de administrador precisa estar correto. Se estiver diferente, o painel recusará o login mesmo que o e-mail/senha estejam corretos.
+- Não publique regras abertas como allow read, write: if true.
+- Firebase API key de app Web não é senha privada; as regras do Firestore são a proteção real.
+- Este pacote preserva o visual e as funções que existiam na V32, mas a integração precisa ser testada no seu projeto antes de uso real.
